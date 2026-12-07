@@ -41,7 +41,7 @@ public class UserService {
             throw new InvalidCredentialsException("Current password is incorrect!");
         }
 
-        // 2. check 2 password có khớp với nhau khong
+        // 2. check 2 password moi có khớp với nhau khong
         if(!request.getNewPassword().equals(request.getConfirmNewPassword())) {
             throw new PasswordMismatchException("Password and confirm new password do not match");
         }
