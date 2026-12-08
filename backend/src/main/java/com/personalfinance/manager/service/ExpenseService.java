@@ -1,0 +1,81 @@
+package com.personalfinance.manager.service;
+
+import com.personalfinance.manager.dto.CreateExpenseRequest;
+import com.personalfinance.manager.dto.ExpenseResponse;
+import com.personalfinance.manager.entity.Category;
+import com.personalfinance.manager.entity.CategoryType;
+import com.personalfinance.manager.entity.Expense;
+import com.personalfinance.manager.entity.User;
+import com.personalfinance.manager.exception.InvalidCategoryException;
+import com.personalfinance.manager.exception.ResourceNotFoundException;
+import com.personalfinance.manager.repository.CategoryRepository;
+import com.personalfinance.manager.repository.ExpenseRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class ExpenseService {
+
+    private final ExpenseRepository expenseRepository;
+    private final CategoryRepository categoryRepository;
+
+    public ExpenseService(
+            ExpenseRepository expenseRepository,
+            CategoryRepository categoryRepository
+    ) {
+        this.expenseRepository = expenseRepository;
+        this.categoryRepository = categoryRepository;
+    }
+
+    @Transactional
+    public ExpenseResponse createExpense(
+            User user,
+            CreateExpenseRequest request
+    ) {
+
+        // 1. tim category theo id
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Category not found"));
+
+        // 2. kiem tra category type
+        if (category.getType() != CategoryType.EXPENSE) {
+            throw new InvalidCategoryException(
+                    "Selected category is not an expense category");
+        }
+
+        // 3. kiem tra category quyen so huu
+        if (category.getUser() != null
+                && !category.getUser().getId().equals(user.getId())) {
+            throw new ResourceNotFoundException("Category not found");
+        }
+
+        // 4. tao expense entity
+        Expense expense = new Expense(
+                user,
+                category,
+                request.getAmount(),
+                request.getDescription(),
+                request.getExpenseDate(),
+                request.getPaymentMethod(),
+                request.getNote()
+        );
+
+        // 5. luu expense
+        Expense savedExpense = expenseRepository.save(expense);
+
+        // 6. chuyen entity thanh response DTO
+        return new ExpenseResponse(
+                savedExpense.getId(),
+                savedExpense.getCategory().getId(),
+                savedExpense.getCategory().getName(),
+                savedExpense.getAmount(),
+                savedExpense.getDescription(),
+                savedExpense.getExpenseDate(),
+                savedExpense.getPaymentMethod(),
+                savedExpense.getNote(),
+                savedExpense.getCreatedAt(),
+                savedExpense.getUpdatedAt()
+        );
+    }
+}

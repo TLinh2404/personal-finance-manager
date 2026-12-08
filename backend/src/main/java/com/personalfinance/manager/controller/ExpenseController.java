@@ -1,0 +1,35 @@
+package com.personalfinance.manager.controller;
+
+import com.personalfinance.manager.dto.CreateExpenseRequest;
+import com.personalfinance.manager.dto.ExpenseResponse;
+import com.personalfinance.manager.entity.User;
+import com.personalfinance.manager.service.ExpenseService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/expenses")
+public class ExpenseController {
+
+    private final ExpenseService expenseService;
+
+    public ExpenseController(ExpenseService expenseService) {
+        this.expenseService = expenseService;
+    }
+
+    @PostMapping
+    public ResponseEntity<ExpenseResponse> createExpense(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody CreateExpenseRequest request
+    ) {
+
+        ExpenseResponse response = expenseService.createExpense(user, request);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+    }
+}
