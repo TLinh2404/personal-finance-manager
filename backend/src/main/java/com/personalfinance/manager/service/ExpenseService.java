@@ -2,6 +2,7 @@ package com.personalfinance.manager.service;
 
 import com.personalfinance.manager.dto.CreateExpenseRequest;
 import com.personalfinance.manager.dto.ExpenseResponse;
+import com.personalfinance.manager.dto.UpdateExpenseRequest;
 import com.personalfinance.manager.entity.Category;
 import com.personalfinance.manager.entity.CategoryType;
 import com.personalfinance.manager.entity.Expense;
@@ -106,5 +107,41 @@ public class ExpenseService {
 
         // 2. Chuyen entity thanh response DTO
         return mapToResponse(expense);
+    }
+
+
+    @Transactional
+    public ExpenseResponse updateExpense(User user, Long expenseId, UpdateExpenseRequest request) {
+
+        // 1. tim expense qua user da xac thuc
+        Expense expense = expenseRepository
+                .findByIdAndUser_Id(expenseId, user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Expense not found"));
+
+        // 2. tim category
+        Category category = categoryRepository
+                .findById(request.getCategoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
+
+        // 3. xac thuc category phai la EXPENSE va thuoc quyen so huu cua user
+        if (category.getType() != CategoryType.EXPENSE ||
+                (category.getUser() != null &&
+                        !category.getUser().getId().equals(user.getId()))) {
+            throw new InvalidCategoryException("Invalid expense category");
+        }
+
+        // 4. cap nhat expense
+        expense.setCategory(category);
+        expense.setAmount(request.getAmount());
+        expense.setDescription(request.getDescription());
+        expense.setExpenseDate(request.getExpenseDate());
+        expense.setPaymentMethod(request.getPaymentMethod());
+        expense.setNote(request.getNote());
+
+        // 5. luu vao db
+        Expense updatedExpense = expenseRepository.save(expense);
+
+        // 6. tra ket qua
+        return mapToResponse(updatedExpense);
     }
 }

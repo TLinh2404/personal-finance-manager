@@ -2,6 +2,7 @@ package com.personalfinance.manager.controller;
 
 import com.personalfinance.manager.dto.CreateExpenseRequest;
 import com.personalfinance.manager.dto.ExpenseResponse;
+import com.personalfinance.manager.dto.UpdateExpenseRequest;
 import com.personalfinance.manager.entity.User;
 import com.personalfinance.manager.service.ExpenseService;
 import jakarta.validation.Valid;
@@ -9,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.function.EntityResponse;
 
 @RestController
 @RequestMapping("/api/expenses")
@@ -34,7 +36,7 @@ public class ExpenseController {
     }
 
     @GetMapping("/{expenseId}")
-    public ResponseEntity<ExpenseResponse> getExpenseById(
+    public ResponseEntity<ExpenseResponse> getExpense(
             @AuthenticationPrincipal User user,
             @PathVariable Long expenseId) {
 
@@ -42,4 +44,16 @@ public class ExpenseController {
                 expenseService.getExpenseById(user, expenseId)
         );
     }
+
+    @PutMapping("/{expenseId}")
+    public ResponseEntity<ExpenseResponse> updateExpense(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long expenseId,
+            @Valid @RequestBody UpdateExpenseRequest request) {
+
+        return ResponseEntity.ok(
+                expenseService.updateExpense(user, expenseId, request)
+        );
+    }
+
 }
