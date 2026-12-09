@@ -1,3 +1,4 @@
+
 name: Backend CI
 
 on:
@@ -6,12 +7,14 @@ on:
       - develop
       - main
       - feature/user-login
+      - feature/view-expense
 
   pull_request:
     branches:
       - develop
       - main
       - feature/user-login
+      - feature/view-expense
 
 jobs:
   build:
@@ -27,7 +30,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd="pg_isready -U postgres -d personal_finance"
+          --health-cmd="pg_isready -U ci_user -d personal_finance"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=5
@@ -50,5 +53,5 @@ jobs:
       - name: Build backend
         working-directory: backend
         run: ./mvnw clean verify
-       	env:
-    	    JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
