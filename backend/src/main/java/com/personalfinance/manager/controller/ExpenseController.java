@@ -32,4 +32,14 @@ public class ExpenseController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+
+    @GetMapping("/{expenseId}")
+    public ResponseEntity<ExpenseResponse> getExpenseById(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long expenseId) {
+
+        return ResponseEntity.ok(
+                expenseService.getExpenseById(user, expenseId)
+        );
+    }
 }

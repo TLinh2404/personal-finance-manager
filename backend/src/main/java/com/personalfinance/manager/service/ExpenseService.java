@@ -78,4 +78,33 @@ public class ExpenseService {
                 savedExpense.getUpdatedAt()
         );
     }
+
+    private ExpenseResponse mapToResponse(Expense expense) {
+
+        return new ExpenseResponse(
+                expense.getId(),
+                expense.getCategory().getId(),
+                expense.getCategory().getName(),
+                expense.getAmount(),
+                expense.getDescription(),
+                expense.getExpenseDate(),
+                expense.getPaymentMethod(),
+                expense.getNote(),
+                expense.getCreatedAt(),
+                expense.getUpdatedAt()
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public ExpenseResponse getExpenseById(User user, Long expenseId) {
+
+        // 1. Tim expense theo ID va User ID
+       Expense expense = expenseRepository
+               .findByIdAndUser_Id(expenseId, user.getId())
+               .orElseThrow(() -> new ResourceNotFoundException("Expense not found"));
+
+
+        // 2. Chuyen entity thanh response DTO
+        return mapToResponse(expense);
+    }
 }
