@@ -50,3 +50,5 @@ jobs:
       - name: Build backend
         working-directory: backend
         run: ./mvnw clean verify
+ 	env:
+    	  JWT_SECRET: ${{ secrets.JWT_SECRET }}
