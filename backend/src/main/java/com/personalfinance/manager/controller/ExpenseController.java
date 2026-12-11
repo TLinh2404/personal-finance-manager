@@ -56,4 +56,14 @@ public class ExpenseController {
         );
     }
 
+    @DeleteMapping("/{expenseId}")
+    public ResponseEntity<ExpenseResponse> deleteExpense(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long expenseId
+    ) {
+        expenseService.deleteExpense(user, expenseId);
+
+        return ResponseEntity.noContent().build();
+    }
+
 }

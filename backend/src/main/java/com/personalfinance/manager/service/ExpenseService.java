@@ -144,4 +144,16 @@ public class ExpenseService {
         // 6. tra ket qua
         return mapToResponse(updatedExpense);
     }
+
+    public void deleteExpense(User user, Long expenseId) {
+
+        // 1. tim expense thong qua user da xac thuc
+        Expense expense = expenseRepository
+                .findByIdAndUser_Id(expenseId, user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Expense not found"));
+
+        // 2. xoa expense
+        expenseRepository.delete(expense);
+
+    }
 }
