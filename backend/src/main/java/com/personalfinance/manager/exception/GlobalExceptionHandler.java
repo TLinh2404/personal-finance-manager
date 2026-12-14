@@ -69,4 +69,13 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("message", exception.getMessage()));
     }
+
+    @ExceptionHandler(InvalidExpenseFilterException.class)
+    public ResponseEntity<Map<String, String>> handleInvalidExpenseFilter(
+            InvalidExpenseFilterException exception) {
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("message", exception.getMessage()));
+    }
 }
