@@ -10,7 +10,6 @@ import com.personalfinance.manager.exception.ResourceNotFoundException;
 import com.personalfinance.manager.repository.CategoryRepository;
 import com.personalfinance.manager.repository.ExpenseRepository;
 import com.personalfinance.manager.specification.ExpenseSpecification;
-import org.apache.coyote.BadRequestException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -53,7 +52,7 @@ public class ExpenseService {
                     "Selected category is not an expense category");
         }
 
-        // 3. kiem tra category quyen so huu
+        // 3. kiem tra  quyen so huu category
         if (category.getUser() != null
                 && !category.getUser().getId().equals(user.getId())) {
             throw new ResourceNotFoundException("Category not found");
