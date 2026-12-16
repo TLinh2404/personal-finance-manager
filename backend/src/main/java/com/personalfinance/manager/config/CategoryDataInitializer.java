@@ -32,18 +32,32 @@ public class CategoryDataInitializer implements CommandLineRunner {
                 "Other"
         );
 
-        for (String name : defaultExpenseCategories) {
+        List<String> defaultIncomeCategories = List.of(
+                "Salary",
+                "Bonus",
+                "Investment",
+                "Business",
+                "Other"
+        );
+
+        initializeCategories(defaultExpenseCategories, CategoryType.EXPENSE);
+        initializeCategories(defaultIncomeCategories, CategoryType.INCOME);
+    }
+
+    private void initializeCategories(
+            List<String> categoryNames,
+            CategoryType categoryType
+    ) {
+
+        for (String name : categoryNames) {
 
             boolean exists = categoryRepository
-                    .existsByNameAndTypeAndUserIsNull(
-                            name,
-                            CategoryType.EXPENSE
-                    );
+                    .existsByNameAndTypeAndUserIsNull(name, categoryType);
 
             if (!exists) {
                 Category category = new Category(
                         name,
-                        CategoryType.EXPENSE,
+                        categoryType,
                         null,
                         true
                 );
