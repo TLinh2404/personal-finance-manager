@@ -8,8 +8,10 @@ import com.personalfinance.manager.exception.InvalidExpenseFilterException;
 import com.personalfinance.manager.exception.ResourceNotFoundException;
 import com.personalfinance.manager.repository.CategoryRepository;
 import com.personalfinance.manager.repository.IncomeRepository;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Service
 public class IncomeService {
 
     private final IncomeRepository incomeRepository;
