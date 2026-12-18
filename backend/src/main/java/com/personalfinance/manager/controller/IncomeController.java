@@ -1,8 +1,7 @@
 
 package com.personalfinance.manager.controller;
 
-import com.personalfinance.manager.dto.CreateIncomeRequest;
-import com.personalfinance.manager.dto.IncomeResponse;
+import com.personalfinance.manager.dto.*;
 import com.personalfinance.manager.entity.User;
 import com.personalfinance.manager.service.IncomeService;
 import jakarta.validation.Valid;
@@ -38,5 +37,16 @@ public class IncomeController {
 
         return ResponseEntity.ok(response);
 
+    }
+
+    @PutMapping("/{incomeId}")
+    public ResponseEntity<IncomeResponse> updateIncome(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long incomeId,
+            @Valid @RequestBody UpdateIncomeRequest request) {
+
+        return ResponseEntity.ok(
+                incomeService.updateIncome(user, incomeId, request)
+        );
     }
 }

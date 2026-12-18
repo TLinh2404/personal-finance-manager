@@ -130,7 +130,7 @@ public class ExpenseService {
                 .findById(request.getCategoryId())
                 .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
 
-        // 3. xac thuc category phai la EXPENSE va thuoc quyen so huu cua user
+        // 3. xac thuc category type phai la EXPENSE va thuoc quyen so huu cua user
         if (category.getType() != CategoryType.EXPENSE ||
                 (category.getUser() != null &&
                         !category.getUser().getId().equals(user.getId()))) {

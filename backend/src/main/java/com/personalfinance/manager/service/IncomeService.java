@@ -2,8 +2,9 @@ package com.personalfinance.manager.service;
 
 import com.personalfinance.manager.dto.CreateIncomeRequest;
 import com.personalfinance.manager.dto.IncomeResponse;
+import com.personalfinance.manager.dto.UpdateIncomeRequest;
 import com.personalfinance.manager.entity.*;
-import com.personalfinance.manager.exception.InvalidExpenseFilterException;
+import com.personalfinance.manager.exception.InvalidCategoryException;
 import com.personalfinance.manager.exception.ResourceNotFoundException;
 import com.personalfinance.manager.repository.CategoryRepository;
 import com.personalfinance.manager.repository.IncomeRepository;
@@ -32,7 +33,7 @@ public class IncomeService {
 
         // 2. kiem tra category type
         if(category.getType() != CategoryType.INCOME) {
-            throw new InvalidExpenseFilterException( "Selected category is not an income category");
+            throw new InvalidCategoryException( "Selected category is not an income category");
         }
 
         // 3. kiem tra quyen so huu category
@@ -97,6 +98,41 @@ public class IncomeService {
         // 2. chuyen entity thanh response DTO
         return mapToResponse(income);
 
+    }
+
+    @Transactional
+    public IncomeResponse updateIncome(User user, Long incomeId, UpdateIncomeRequest request) {
+
+        // 1, tim income qua user da xac thuc
+        Income income = incomeRepository
+                .findByIdAndUser_Id(incomeId, user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Income not found"));
+
+        // 2. tim category
+        Category category = categoryRepository
+                .findById(request.getCategoryId())
+                .orElseThrow(()  -> new ResourceNotFoundException("Category not found"));
+
+        // 3, xac thuc category type phai la INCOME va thuoc quyen so huu cua user
+        if (category.getType() != CategoryType.INCOME ||
+                (category.getUser()!= null &&
+                        !category.getUser().getId().equals(user.getId()))) {
+            throw new InvalidCategoryException( "Invalid income category");
+        }
+
+        // 4. cap nhat income
+        income.setCategory(category);
+        income.setAmount(request.getAmount());
+        income.setDescription(request.getDescription());
+        income.setIncomeDate(request.getIncomeDate());
+        income.setReceivedMethod(request.getReceivedMethod());
+        income.setNote(request.getNote());
+
+        // 5. luu vao db
+        Income updatedIncome = incomeRepository.save(income);
+
+        // 6. tra ket qua
+        return mapToResponse(updatedIncome);
     }
 
 }

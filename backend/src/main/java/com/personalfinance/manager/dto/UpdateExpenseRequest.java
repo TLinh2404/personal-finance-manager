@@ -12,25 +12,27 @@ import java.time.LocalDate;
 
 public class UpdateExpenseRequest {
 
-    @NotNull
-    @DecimalMin("0.01")
-    @Digits(integer = 17, fraction = 2)
+    @NotNull(message = "Amount is required")
+    @DecimalMin(value = "0.0", inclusive = false,
+            message = "Amount must be greater than 0")
+    @Digits(integer = 17, fraction = 2,
+            message = "Amount must have at most 2 decimal places")
     private BigDecimal amount;
 
-    @NotBlank
-    @Size(max = 150)
+    @NotBlank(message = "Description is required")
+    @Size(max = 150, message = "Description must not exceed 150 characters")
     private String description;
 
-    @NotNull
+    @NotNull(message = "Expense date is required")
     private LocalDate expenseDate;
 
-    @NotNull
+    @NotNull(message = "Payment method is required")
     private PaymentMethod paymentMethod;
 
-    @NotNull
+    @NotNull(message = "Category ID is required")
     private Long categoryId;
 
-    @Size(max = 500)
+    @Size(max = 500, message = "Note must not exceed 500 characters")
     private String note;
 
     public BigDecimal getAmount() {
