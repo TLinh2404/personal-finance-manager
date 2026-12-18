@@ -1,7 +1,6 @@
 package com.personalfinance.manager.service;
 
 import com.personalfinance.manager.dto.CreateIncomeRequest;
-import com.personalfinance.manager.dto.ExpenseResponse;
 import com.personalfinance.manager.dto.IncomeResponse;
 import com.personalfinance.manager.entity.*;
 import com.personalfinance.manager.exception.InvalidExpenseFilterException;
@@ -68,6 +67,35 @@ public class IncomeService {
                 savedIncome.getCreatedAt(),
                 savedIncome.getUpdatedAt()
         );
+
+    }
+    
+    private IncomeResponse mapToResponse(Income income) {
+        return new IncomeResponse(
+                income.getId(),
+                income.getCategory().getId(),
+                income.getCategory().getName(),
+                income.getAmount(),
+                income.getDescription(),
+                income.getIncomeDate(),
+                income.getReceivedMethod(),
+                income.getNote(),
+                income.getCreatedAt(),
+                income.getUpdatedAt()
+        );
+
+    }
+
+    @Transactional(readOnly = true)
+    public IncomeResponse getIncomeById(Long incomeId, User user) {
+
+        // 1. tim income theo id va user
+        Income income = incomeRepository
+                .findByIdAndUser_Id(incomeId, user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Income not found"));
+
+        // 2. chuyen entity thanh response DTO
+        return mapToResponse(income);
 
     }
 

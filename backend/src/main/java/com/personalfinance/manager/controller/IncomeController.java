@@ -30,4 +30,13 @@ public class IncomeController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
+    @GetMapping("/{incomeId}")
+    public ResponseEntity<IncomeResponse> getIncomeById(@PathVariable Long incomeId, @AuthenticationPrincipal User user) {
+
+        IncomeResponse response = incomeService.getIncomeById(incomeId, user);
+
+        return ResponseEntity.ok(response);
+
+    }
 }
