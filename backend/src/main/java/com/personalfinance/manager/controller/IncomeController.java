@@ -49,4 +49,14 @@ public class IncomeController {
                 incomeService.updateIncome(user, incomeId, request)
         );
     }
+
+    @DeleteMapping("/{incomeId}")
+    public ResponseEntity<Void> deleteIncome(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long incomeId
+    ) {
+        incomeService.deleteIncome(user, incomeId);
+
+        return ResponseEntity.noContent().build();
+    }
 }

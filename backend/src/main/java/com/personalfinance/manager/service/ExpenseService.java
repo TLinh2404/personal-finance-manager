@@ -152,6 +152,8 @@ public class ExpenseService {
         return mapToResponse(updatedExpense);
     }
 
+
+    @Transactional
     public void deleteExpense(User user, Long expenseId) {
 
         // 1. tim expense thong qua user da xac thuc
@@ -186,7 +188,7 @@ public class ExpenseService {
         }
 
         if(size <= 0) {
-            throw new InvalidExpenseFilterException( "Size must be greater than or equal to 0");
+            throw new InvalidExpenseFilterException( "Size must be greater than 0");
         }
 
         if (size > 100) {
@@ -266,11 +268,6 @@ public class ExpenseService {
 
         // 11. truy van va chuyen Entity thanh Response DTO
         return expenseRepository.findAll(specification, pageable).map(this::mapToResponse);
-
-
-
-
-
 
     }
 }

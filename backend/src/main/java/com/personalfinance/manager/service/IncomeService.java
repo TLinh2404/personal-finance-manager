@@ -135,4 +135,18 @@ public class IncomeService {
         return mapToResponse(updatedIncome);
     }
 
+    @Transactional
+    public void deleteIncome(User user, Long incomeId) {
+
+        // 1. tim income qua user da xac thuc
+        Income income = incomeRepository
+                .findByIdAndUser_Id(incomeId, user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Income not found"));
+
+        // 2. xoa income
+        incomeRepository.delete(income);
+
+
+    }
+
 }
