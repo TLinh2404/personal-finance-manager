@@ -19,7 +19,7 @@ public class ExpenseSpecification {
                 );
     }
 
-    // tim bang Description or Note
+    // tim bang Description hoac Note
     public static Specification<Expense> hasKeyword(String keyword) {
         return (root, query, criteriaBuilder) -> {
             String pattern = "%" + keyword.trim().toLowerCase() + "%";
